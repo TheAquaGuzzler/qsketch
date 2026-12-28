@@ -1360,13 +1360,13 @@ async function saveImage() {
 }
 
 function showDone() {
-  doneView.hidden = false
-  if (closeAfterBox.checked) {
-    setTimeout(() => {
-      window.close()
-      setTimeout(() => toast('Attached. You can close this window.'), 300)
-    }, 1100)
+  if (!closeAfterBox.checked) {
+    doneView.hidden = false
+    return
   }
+  window.close()
+  // Still open: the browser refused to close a tab it did not open by script.
+  setTimeout(() => { doneView.hidden = false }, 300)
 }
 
 function resetDocument() {
